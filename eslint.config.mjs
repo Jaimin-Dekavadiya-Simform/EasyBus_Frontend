@@ -9,19 +9,28 @@ import prettierPlugin from 'eslint-plugin-prettier';
 
 export default [
   js.configs.recommended,
-  ...tseslint.configs.recommended,
-  prettier,
+
+  ...tseslint.configs.recommendedTypeChecked,
+
+  react.configs.recommended,
+  jsxA11y.configs.recommended,
+  importPlugin.configs.recommended,
+
+  {
+    ignores: ['dist', 'node_modules'],
+  },
+
   {
     files: ['**/*.ts', '**/*.tsx'],
     plugins: {
       react,
       'react-hooks': reactHooks,
-      'jsx-a11y': jsxA11y,
       prettier: prettierPlugin,
       import: importPlugin,
     },
     languageOptions: {
       parserOptions: {
+        project: true,
         ecmaFeatures: {
           jsx: true,
         },
@@ -29,9 +38,12 @@ export default [
     },
     rules: {
       'react/react-in-jsx-scope': 'off',
+
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
+
       'prettier/prettier': 'error',
+
       'import/order': ['warn', { 'newlines-between': 'always' }],
     },
     settings: {
@@ -40,4 +52,6 @@ export default [
       },
     },
   },
+
+  prettier,
 ];

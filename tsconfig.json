@@ -2,10 +2,10 @@
   "compilerOptions": {
     /* Language & Environment */
     "target": "ES2021",
-    "lib": ["ES2020", "DOM", "DOM.Iterable"],
-    "module": "CommonJS",
-    "moduleResolution": "node",
-    "ignoreDeprecations": "6.0",
+    "lib": ["ES2021", "DOM"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+
     /* Paths */
     "rootDir": "./src",
     "outDir": "./dist",
@@ -18,12 +18,6 @@
 
     /* Strict Type Checking */
     "strict": true,
-    "strictNullChecks": true,
-    "strictFunctionTypes": true,
-    "strictBindCallApply": true,
-    "strictPropertyInitialization": true,
-    "noImplicitAny": true,
-    "noImplicitThis": true,
     "noImplicitReturns": true,
     "noImplicitOverride": true,
 
@@ -31,23 +25,16 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedIndexedAccess": true,
+    "noUncheckedIndexedAccess": false,
     "exactOptionalPropertyTypes": true,
     "forceConsistentCasingInFileNames": true,
 
-    /* NestJS-required */
-    "emitDecoratorMetadata": true,
-    "experimentalDecorators": true,
-
     /* Output */
-    "declaration": true,
-    "declarationMap": true,
     "sourceMap": true,
     "removeComments": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,
-    "incremental": true,
     "skipLibCheck": true
   },
   "include": ["src/**/*"],
