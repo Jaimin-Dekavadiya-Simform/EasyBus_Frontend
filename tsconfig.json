@@ -37,6 +37,6 @@
     "resolveJsonModule": true,
     "skipLibCheck": true
   },
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "vite.config.ts", "commitlint.config.js"],
   "exclude": ["node_modules", "dist", "test", "**/*spec.ts"]
 }
