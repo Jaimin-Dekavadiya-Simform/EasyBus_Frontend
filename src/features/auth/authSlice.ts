@@ -31,11 +31,9 @@ export const authenticateUser = createAsyncThunk<AuthResponse, void, { rejectVal
   async (_, thunkAPI) => {
     try {
       const response = await axiosClient.get('/api/auth/me');
-      console.log(response);
       return response.data;
     } catch (error) {
       if (error instanceof AxiosError) {
-        console.log(error);
         const message = error.response?.data?.message || error.message;
         return thunkAPI.rejectWithValue(message);
       }
