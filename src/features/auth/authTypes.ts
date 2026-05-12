@@ -3,17 +3,19 @@ export interface User {
   email: string;
   firstName: string;
   lastName: string;
+  role: string;
 }
 
 export interface AuthState {
   user: User | null;
+  isInitialized: boolean;
   isLoading: boolean;
   isError: boolean;
   message: string;
 }
 
 export interface AuthResponse {
-  user: User;
+  data: User;
   message: string;
 }
 
