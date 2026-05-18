@@ -12,11 +12,19 @@ export interface AuthState {
   isLoading: boolean;
   isError: boolean;
   message: string;
+  emailToBeVerified: string;
 }
 
 export interface AuthResponse {
   data: User;
   message: string;
+  statusCode: number;
+}
+
+export interface RegisterResponse {
+  data: string;
+  message: string;
+  statusCode: number;
 }
 
 export interface LoginCredentials {

@@ -15,7 +15,7 @@ import Collapse from '@mui/material/Collapse';
 import Alert from '@mui/material/Alert';
 import { useNavigate, useLocation } from 'react-router-dom';
 
-export const LoginForm = () => {
+export const LoginPage = () => {
   const dispatch = useAppDispatch();
   const { isError, isLoading, message } = useAppSelector((state) => state.auth);
   const navigate = useNavigate();
@@ -50,7 +50,6 @@ export const LoginForm = () => {
           noValidate
           sx={{ mt: 1, width: '100%' }}
         >
-          {/* Email Field via Controller */}
           <Controller
             name="email"
             control={control}
@@ -69,7 +68,6 @@ export const LoginForm = () => {
             )}
           />
 
-          {/* Password Field via Controller */}
           <Controller
             name="password"
             control={control}

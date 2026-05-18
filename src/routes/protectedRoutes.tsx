@@ -15,7 +15,6 @@ export const ProtectedRoutes = () => {
   if (!isInitialized) {
     return <div>Loading Auth...</div>;
   }
-  console.log('store', user);
   if (!user) {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
