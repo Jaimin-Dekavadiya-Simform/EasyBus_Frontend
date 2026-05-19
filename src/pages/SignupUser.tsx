@@ -1,13 +1,12 @@
 import { RegisterFormInput, registerSchema } from '@/modules/auth/auth.validation';
 import { useAppDispatch, useAppSelector } from '@/hooks/reduxHooks';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { SubmitHandler, useForm } from 'react-hook-form';
+import { SubmitHandler, useForm, Controller } from 'react-hook-form';
 import TextField from '@mui/material/TextField';
 import Container from '@mui/material/Container';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import { Controller } from 'react-hook-form';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import { registerUser } from '@/modules/auth/auth.service';
