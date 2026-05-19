@@ -1,4 +1,4 @@
-import { LoginFormInput, loginSchema } from '@/features/auth/authSchema';
+import { LoginFormInput, loginSchema } from '@/modules/auth/auth.validation';
 import { useAppDispatch, useAppSelector } from '@/hooks/reduxHooks';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { SubmitHandler, useForm } from 'react-hook-form';
@@ -10,10 +10,12 @@ import Box from '@mui/material/Box';
 import { Controller } from 'react-hook-form';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-import { loginUser } from '@/features/auth/authSlice';
+import { loginUser } from '@/modules/auth/auth.service';
 import Collapse from '@mui/material/Collapse';
 import Alert from '@mui/material/Alert';
 import { useNavigate, useLocation } from 'react-router-dom';
+import Link from '@mui/material/Link';
+import { StatusMessage } from '@/types/response.types';
 
 export const LoginPage = () => {
   const dispatch = useAppDispatch();
@@ -26,9 +28,14 @@ export const LoginPage = () => {
     handleSubmit,
     formState: { errors },
   } = useForm<LoginFormInput>({ resolver: zodResolver(loginSchema) });
+
   const onSubmit: SubmitHandler<LoginFormInput> = async (data) => {
-    await dispatch(loginUser(data)).unwrap();
-    navigate(from);
+    const result = await dispatch(loginUser(data)).unwrap();
+    if (result.status === StatusMessage.PENDING_VERIFICATION) {
+      navigate('/verifyEmail');
+    } else {
+      navigate(from);
+    }
   };
   return (
     <Container
@@ -100,6 +107,11 @@ export const LoginPage = () => {
           >
             {isLoading ? <CircularProgress size={24} color="inherit" /> : 'Login'}
           </Button>
+          <Box sx={{ display: 'flex', justifyContent: 'center', mt: 1 }}>
+            <Link href="/register" variant="body2" underline="hover">
+              {"Don't have an account? Sign Up"}
+            </Link>
+          </Box>
         </Box>
       </Paper>
     </Container>

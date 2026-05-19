@@ -29,7 +29,7 @@ export const TryAgainPage = () => {
         </Typography>
 
         <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
-          We encountered an issue processing your request. Please try again.
+          We Lost the Track of your Verification Journey, Please try again.
         </Typography>
 
         <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 2 }}>

@@ -1,8 +1,7 @@
-import { axiosClient } from '@/utils/axiosInstance';
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { AxiosError } from 'axios';
-import { AuthResponse, AuthState, LoginCredentials, RegisterResponse } from './authTypes';
-import { RegisterFormInput } from './authSchema';
+import { StatusMessage } from '@/types/response.types';
+import { authenticateUser, loginUser, registerUser, resendEmail } from './auth.service';
+import { AuthState } from './auth.types';
+import { createSlice } from '@reduxjs/toolkit';
 
 const initialState: AuthState = {
   user: null,
@@ -12,69 +11,6 @@ const initialState: AuthState = {
   message: '',
   emailToBeVerified: '',
 };
-
-export const loginUser = createAsyncThunk<AuthResponse, LoginCredentials, { rejectValue: string }>(
-  'auth/login',
-  async (userData, thunkAPI) => {
-    try {
-      const response = await axiosClient.post('/api/auth/login', userData);
-      return response.data;
-    } catch (error) {
-      if (error instanceof AxiosError) {
-        const message = error.response?.data?.message || error.message;
-        return thunkAPI.rejectWithValue(message);
-      }
-    }
-  },
-);
-
-export const authenticateUser = createAsyncThunk<AuthResponse, void, { rejectValue: string }>(
-  'auth/authenticate',
-  async (_, thunkAPI) => {
-    try {
-      const response = await axiosClient.get('/api/auth/me');
-      return response.data;
-    } catch (error) {
-      if (error instanceof AxiosError) {
-        const message = error.response?.data?.message || error.message;
-        return thunkAPI.rejectWithValue(message);
-      }
-    }
-  },
-);
-
-export const registerUser = createAsyncThunk<
-  RegisterResponse,
-  RegisterFormInput,
-  { rejectValue: string }
->('auth/register', async (userData, thunkApi) => {
-  try {
-    const response = await axiosClient.post('/api/auth/register', userData);
-    return response.data;
-  } catch (error) {
-    if (error instanceof AxiosError) {
-      console.log(error);
-      const message = error.response?.data?.message || error.message;
-      return thunkApi.rejectWithValue(message);
-    }
-  }
-});
-
-export const resendEmail = createAsyncThunk<void, { email: string }, { rejectValue: string }>(
-  'auth/resendEmail',
-  async (data, thunkApi) => {
-    try {
-      await axiosClient.post('/api/auth/resend-email', data);
-      return;
-    } catch (error) {
-      if (error instanceof AxiosError) {
-        console.log(error);
-        const message = error.response?.data?.message || error.message;
-        return thunkApi.rejectWithValue(message);
-      }
-    }
-  },
-);
 
 export const authSlice = createSlice({
   name: 'auth',
@@ -87,18 +23,30 @@ export const authSlice = createSlice({
         state.isError = false;
         state.isLoading = true;
         state.message = '';
+        state.emailToBeVerified = '';
       })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.isInitialized = true;
         state.isError = false;
         state.isLoading = false;
-        state.user = action.payload.data;
+        if (
+          action.payload.status === StatusMessage.SUCCESS &&
+          typeof action.payload.data !== 'string'
+        )
+          state.user = action.payload.data;
+        else if (
+          action.payload.status === StatusMessage.PENDING_VERIFICATION &&
+          typeof action.payload.data === 'string'
+        ) {
+          state.emailToBeVerified = action.payload.data;
+        }
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.isInitialized = true;
         state.isError = true;
         state.isLoading = false;
         state.message = action.payload || 'something went wrong';
+        state.emailToBeVerified = '';
       })
       .addCase(authenticateUser.pending, (state) => {
         state.isInitialized = false;
@@ -127,11 +75,6 @@ export const authSlice = createSlice({
         state.isError = false;
         state.isLoading = false;
         state.emailToBeVerified = action.payload.data;
-        if (action.payload.statusCode === 200) {
-          state.message = 'user already registered with this email, Please verify your email';
-        } else {
-          state.message = 'Please verify your email';
-        }
       })
       .addCase(registerUser.rejected, (state, action) => {
         state.emailToBeVerified = '';

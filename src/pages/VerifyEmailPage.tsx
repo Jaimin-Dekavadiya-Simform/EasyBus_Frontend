@@ -8,14 +8,14 @@ import Box from '@mui/material/Box';
 import CircularProgress from '@mui/material/CircularProgress';
 import MarkEmailUnreadIcon from '@mui/icons-material/MarkEmailUnread';
 import { useAppDispatch, useAppSelector } from '@/hooks/reduxHooks';
-import { resendEmail } from '@/features/auth/authSlice';
+import { resendEmail } from '@/modules/auth/auth.service';
 import Collapse from '@mui/material/Collapse';
 import Alert from '@mui/material/Alert';
 import { TryAgainPage } from '@/components/tryAgain';
 export const VerifyEmailPage = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const [timer, setTimer] = useState(5);
+  const [timer, setTimer] = useState(30);
   const { emailToBeVerified, isLoading, isError, message } = useAppSelector((state) => state.auth);
 
   useEffect(() => {
@@ -25,9 +25,11 @@ export const VerifyEmailPage = () => {
       }, 1000);
       return () => clearInterval(intervalId);
     }
+    return;
   }, [timer]);
 
   const handleResendEmail = async () => {
+    setTimer(30);
     dispatch(resendEmail({ email: emailToBeVerified }));
   };
   if (emailToBeVerified === '') {
@@ -57,14 +59,16 @@ export const VerifyEmailPage = () => {
           Check Your Inbox
         </Typography>
 
-        <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
-          We have sent a verification link <strong>to {emailToBeVerified}</strong>. Please verify
-          your account to continue.
+        <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
+          We`&apos;`ve sent a verification link <strong>to {emailToBeVerified}</strong>. Please
+          verify your account to continue.
         </Typography>
-
+        <Typography variant="caption" color="text.ternary" sx={{ mb: 2 }}>
+          Please don`&apos;`t refresh the Page.
+        </Typography>
         <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 2 }}>
           <Button fullWidth variant="contained" size="large" onClick={() => navigate('/login')}>
-            I have Verified My Email
+            I`&apos;`ve Verified My Email
           </Button>
 
           <Button
@@ -97,7 +101,7 @@ export const VerifyEmailPage = () => {
                 backgroundColor: '#edf7ed', // Optional: explicit light green background
               }}
             >
-              Verification email sent successfully!
+              {message}
             </Alert>
           </Collapse>
         </Box>

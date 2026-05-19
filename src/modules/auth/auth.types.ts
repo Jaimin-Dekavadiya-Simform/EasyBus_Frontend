@@ -1,3 +1,5 @@
+import { ApiResponse } from '@/types/response.types';
+
 export interface User {
   id: string;
   email: string;
@@ -15,16 +17,16 @@ export interface AuthState {
   emailToBeVerified: string;
 }
 
-export interface AuthResponse {
-  data: User;
-  message: string;
-  statusCode: number;
+export interface LoginResponse extends ApiResponse {
+  data: User | string;
 }
 
-export interface RegisterResponse {
+export interface AuthResponse extends ApiResponse {
+  data: User;
+}
+
+export interface RegisterResponse extends ApiResponse {
   data: string;
-  message: string;
-  statusCode: number;
 }
 
 export interface LoginCredentials {

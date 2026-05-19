@@ -1,4 +1,4 @@
-import { authenticateUser } from '@/features/auth/authSlice';
+import { authenticateUser } from '@/modules/auth/auth.service';
 import { useAppDispatch, useAppSelector } from '@/hooks/reduxHooks';
 import { useEffect } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';

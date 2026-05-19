@@ -1,4 +1,4 @@
-import { RegisterFormInput, registerSchema } from '@/features/auth/authSchema';
+import { RegisterFormInput, registerSchema } from '@/modules/auth/auth.validation';
 import { useAppDispatch, useAppSelector } from '@/hooks/reduxHooks';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { SubmitHandler, useForm } from 'react-hook-form';
@@ -10,10 +10,11 @@ import Box from '@mui/material/Box';
 import { Controller } from 'react-hook-form';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-import { registerUser } from '@/features/auth/authSlice';
+import { registerUser } from '@/modules/auth/auth.service';
 import Collapse from '@mui/material/Collapse';
 import Alert from '@mui/material/Alert';
 import { useNavigate } from 'react-router-dom';
+import Link from '@mui/material/Link';
 
 export const SignUpPage = () => {
   const dispatch = useAppDispatch();
@@ -132,6 +133,11 @@ export const SignUpPage = () => {
           >
             {isLoading ? <CircularProgress size={24} color="inherit" /> : 'SignUp'}
           </Button>
+          <Box sx={{ display: 'flex', justifyContent: 'center', mt: 1 }}>
+            <Link href="/login" variant="body2" underline="hover">
+              {'Already have an account? Log In'}
+            </Link>
+          </Box>
         </Box>
       </Paper>
     </Container>
