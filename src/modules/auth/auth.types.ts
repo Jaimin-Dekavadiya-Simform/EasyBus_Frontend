@@ -1,11 +1,19 @@
 import { ApiResponse } from '@/types/response.types';
 
+export enum UserRoles {
+  SUPER_ADMIN = 'SUPER_ADMIN',
+  ORG_ADMIN = 'ORG_ADMIN',
+  OPERATOR = 'OPERATOR',
+  CONDUCTOR = 'CONDUCTOR',
+  PASSENGER = 'PASSENGER',
+}
+
 export interface User {
   id: string;
   email: string;
   firstName: string;
   lastName: string;
-  role: string;
+  role: UserRoles;
 }
 
 export interface AuthState {
