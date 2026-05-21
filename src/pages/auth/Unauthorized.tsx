@@ -5,12 +5,6 @@ import { useNavigate } from 'react-router-dom';
 export const UnauthorizedPage = () => {
   const navigate = useNavigate();
 
-  const handleGoBack = () => {
-    // You can use navigate(-1) to go to the previous page,
-    // or hardcode a safe route like navigate('/')
-    navigate('/');
-  };
-
   return (
     <Container component="main" maxWidth="md">
       <Box
@@ -48,7 +42,9 @@ export const UnauthorizedPage = () => {
           variant="contained"
           color="primary"
           size="large"
-          onClick={handleGoBack}
+          onClick={() => {
+            navigate('/');
+          }}
           sx={{ borderRadius: 2, textTransform: 'none', px: 4 }}
         >
           Return to Dashboard
