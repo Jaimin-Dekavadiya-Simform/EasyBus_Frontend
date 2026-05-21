@@ -17,15 +17,17 @@ export const VerifyEmailPage = () => {
   const dispatch = useAppDispatch();
   const [timer, setTimer] = useState(30);
   const { emailToBeVerified, isLoading, isError, message } = useAppSelector((state) => state.auth);
-
+  const getButtonContent = () => {
+    if (isLoading) return <CircularProgress size={24} color="inherit" />;
+    if (timer > 0) return `Resend Email in ${timer}s`;
+    return 'Resend Verification Email';
+  };
   useEffect(() => {
-    if (timer > 0) {
-      const intervalId = setInterval(() => {
-        setTimer((prev) => prev - 1);
-      }, 1000);
-      return () => clearInterval(intervalId);
-    }
-    return;
+    if (timer <= 0) return;
+    const intervalId = window.setInterval(() => {
+      setTimer((prev) => prev - 1);
+    }, 1000);
+    return () => window.clearInterval(intervalId);
   }, [timer]);
 
   const handleResendEmail = async () => {
@@ -78,13 +80,7 @@ export const VerifyEmailPage = () => {
             disabled={timer > 0 || isLoading}
             onClick={handleResendEmail}
           >
-            {isLoading ? (
-              <CircularProgress size={24} color="inherit" />
-            ) : timer > 0 ? (
-              `Resend Email in ${timer}s`
-            ) : (
-              'Resend Verification Email'
-            )}
+            <Button disabled={isLoading || timer > 0}>{getButtonContent()}</Button>
           </Button>
           <Collapse in={isError}>
             <Alert severity="error" sx={{ mb: 2 }}>
@@ -96,9 +92,9 @@ export const VerifyEmailPage = () => {
               severity="success"
               sx={{
                 width: '100%',
-                color: '#2e7d32', // Enforces standard MUI success green font
-                fontWeight: 500, // Makes the green text pop a bit more
-                backgroundColor: '#edf7ed', // Optional: explicit light green background
+                color: '#2e7d32',
+                fontWeight: 500,
+                backgroundColor: '#edf7ed',
               }}
             >
               {message}
