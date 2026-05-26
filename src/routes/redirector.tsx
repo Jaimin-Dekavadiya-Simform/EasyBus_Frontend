@@ -12,7 +12,7 @@ export const RoleRedirect = () => {
     if (!isInitialized) {
       dispatch(authenticateUser());
     }
-  });
+  }, [isInitialized, dispatch]);
   if (!isInitialized) {
     return <div>Loading...</div>;
   }

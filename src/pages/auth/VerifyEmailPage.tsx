@@ -62,15 +62,15 @@ export const VerifyEmailPage = () => {
         </Typography>
 
         <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
-          We`&apos;`ve sent a verification link <strong>to {emailToBeVerified}</strong>. Please
-          verify your account to continue.
+          We&apos;ve sent a verification link <strong>to {emailToBeVerified}</strong>. Please verify
+          your account to continue.
         </Typography>
-        <Typography variant="caption" color="text.ternary" sx={{ mb: 2 }}>
-          Please don`&apos;`t refresh the Page.
+        <Typography variant="caption" sx={{ mb: 2 }}>
+          Please don&apos;t refresh the Page.
         </Typography>
         <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 2 }}>
           <Button fullWidth variant="contained" size="large" onClick={() => navigate('/login')}>
-            I`&apos;`ve Verified My Email
+            I&apos;ve Verified My Email
           </Button>
 
           <Button
@@ -80,7 +80,7 @@ export const VerifyEmailPage = () => {
             disabled={timer > 0 || isLoading}
             onClick={handleResendEmail}
           >
-            <Button disabled={isLoading || timer > 0}>{getButtonContent()}</Button>
+            {getButtonContent()}
           </Button>
           <Collapse in={isError}>
             <Alert severity="error" sx={{ mb: 2 }}>

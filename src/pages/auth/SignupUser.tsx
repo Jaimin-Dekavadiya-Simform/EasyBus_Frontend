@@ -95,8 +95,8 @@ export const SignUpPage = () => {
                 id="email"
                 label="Email"
                 autoComplete="email"
-                error={!!errors.lastName}
-                helperText={errors.lastName ? errors.lastName.message : ''}
+                error={!!errors.email}
+                helperText={errors.email ? errors.email.message : ''}
               />
             )}
           />

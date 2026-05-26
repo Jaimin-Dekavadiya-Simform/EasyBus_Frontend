@@ -12,7 +12,7 @@ export const ProtectedRoutes = ({ allowedRoles }: { allowedRoles: UserRoles[] })
     if (!isInitialized) {
       dispatch(authenticateUser());
     }
-  });
+  }, [isInitialized, dispatch]);
   if (!isInitialized) {
     return <div>Loading Auth...</div>;
   }
