@@ -1,7 +1,7 @@
 import z from 'zod';
 
 export const loginSchema = z.object({
-  email: z.email('Please enter a Valid Email'),
+  email: z.string('Please enter your Email').email('Please enter a valid email'),
   password: z
     .string('Please enter your Password')
     .regex(
