@@ -30,7 +30,13 @@ export default [
     rules: {
       ...react.configs.recommended.rules,
       'react/react-in-jsx-scope': 'off',
-
+      'no-console': 'warn',
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+        },
+      ],
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
 
