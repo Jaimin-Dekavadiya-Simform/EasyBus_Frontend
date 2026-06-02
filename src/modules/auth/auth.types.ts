@@ -1,5 +1,3 @@
-import { ApiResponse } from '@/types/response.types';
-
 export enum UserRoles {
   SUPER_ADMIN = 'SUPER_ADMIN',
   ORG_ADMIN = 'ORG_ADMIN',
@@ -23,18 +21,6 @@ export interface AuthState {
   isError: boolean;
   message: string;
   emailToBeVerified: string;
-}
-
-export interface LoginResponse extends ApiResponse {
-  data: User | string;
-}
-
-export interface AuthResponse extends ApiResponse {
-  data: User;
-}
-
-export interface RegisterResponse extends ApiResponse {
-  data: string;
 }
 
 export interface LoginCredentials {
