@@ -4,7 +4,7 @@ import { fetchTrips, fetchTripById } from './trip.service';
 import { TripState } from './trip.types';
 
 const initialState: TripState = {
-  trips: [],
+  tripListData: null,
   selectedTrip: null,
   isInitialized: false,
   isLoading: false,
@@ -29,12 +29,13 @@ export const tripSlice = createSlice({
         state.message = '';
       })
       .addCase(fetchTrips.fulfilled, (state, action) => {
+        console.log(action.payload);
         state.isInitialized = true;
         state.isError = false;
         state.isLoading = false;
 
         if (action.payload.status === StatusMessage.SUCCESS) {
-          state.trips = action.payload.data;
+          state.tripListData = action.payload.data;
         }
       })
       .addCase(fetchTrips.rejected, (state, action) => {
@@ -42,7 +43,7 @@ export const tripSlice = createSlice({
         state.isError = true;
         state.isLoading = false;
         state.message = action.payload || 'something went wrong';
-        state.trips = [];
+        state.tripListData = null;
       })
 
       .addCase(fetchTripById.pending, (state) => {

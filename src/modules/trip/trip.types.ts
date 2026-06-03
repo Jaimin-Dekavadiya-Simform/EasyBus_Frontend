@@ -1,5 +1,5 @@
 export interface TripState {
-  trips: TripListItem[];
+  tripListData: TripListResponse | null;
   selectedTrip: Trip | null;
   isInitialized: boolean;
   isLoading: boolean;
@@ -13,8 +13,17 @@ export enum TripStatus {
   COMPLETED = 'COMPLETED',
   CANCELLED = 'CANCELLED',
 }
+export type TripListResponse = {
+  trips: TripListItem[];
+  metadata: {
+    sourceId: string;
+    destinationId: string;
+    sourceName: string;
+    destinationName: string;
+  };
+};
 export type TripListItem = {
-  fareMultipliers: JSON;
+  id: string;
   label: string;
   orgId: string;
   routeId: string;
@@ -22,17 +31,22 @@ export type TripListItem = {
   busId: string;
   driverName: string;
   driverLicense: string;
-  departureTime: Date;
+  departureTime: string;
+  arrivalTime: string;
   baseFare: number;
-  id: string;
-  arrivalTime: Date;
-  status: TripStatus;
-  createdAt: Date;
-  calculatedDuration_Min: number;
-  calculatedDistance_Km: number;
-  totalAvailableSeats: number;
   totalSeats: number;
+  status: TripStatus;
+  createdAt: string;
+  fareMultipliers: FareMultipliers;
+  calculatedDistance: number;
+  calculatedTravelTime: number;
+  totalAvailableSeats: number;
+  SrcTravelTimeFromOrigin_Min: number;
+  DstTravelTimeFromOrigin_Min: number;
+  sourceName: string;
+  destinationName: string;
 };
+
 export type FetchTripsParams = {
   sourceId: string;
   destinationId: string;
@@ -166,4 +180,11 @@ export interface TripSegment {
   toStopId: string;
   sequenceOrder: number;
   availableSeats: number;
+}
+export type SeatCategory = 'SEAT' | 'DEFAULT' | 'SLEEPER';
+
+export interface TripProps {
+  base_fare: number;
+  calculatedDistance: number;
+  fareMultipliers: Partial<Record<SeatCategory, number>>;
 }
