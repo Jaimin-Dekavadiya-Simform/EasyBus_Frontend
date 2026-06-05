@@ -3,6 +3,8 @@ import { UserRoles } from '@/modules/auth/auth.types';
 import { useAppDispatch, useAppSelector } from '@/hooks/reduxHooks';
 import { useEffect } from 'react';
 import { authenticateUser } from '@/modules/auth/auth.service';
+import Box from '@mui/material/Box';
+import CircularProgress from '@mui/material/CircularProgress';
 
 export const RoleRedirect = () => {
   const { user, isInitialized } = useAppSelector((state) => state.auth);
@@ -14,9 +16,20 @@ export const RoleRedirect = () => {
     }
   }, [isInitialized, dispatch]);
   if (!isInitialized) {
-    return <div>Loading...</div>;
+    return (
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          height: '100vh',
+          width: '100vw',
+        }}
+      >
+        <CircularProgress />
+      </Box>
+    );
   }
-
   if (!user) {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
