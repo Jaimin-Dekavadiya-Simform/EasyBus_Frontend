@@ -5,6 +5,7 @@ import { ConductorDashboard } from '@/pages/conductor/ConductorDashboard';
 import { OrgAdminDashboard } from '@/pages/org-admin/OrgAdminDashboard';
 import { SearchTripsPage } from '@/pages/passenger/SearchTrip';
 import { TripsListPage } from '@/pages/passenger/TipsList';
+import { SeatSelectionPage } from '@/pages/passenger/SeatSelectionPage';
 
 export interface AppRoute {
   path: string;
@@ -41,6 +42,11 @@ export const protectedRouteConfig: AppRoute[] = [
   {
     path: '/trips/list',
     element: <TripsListPage />,
+    allowedRoles: Object.values(UserRoles),
+  },
+  {
+    path: '/trips/seat-selection',
+    element: <SeatSelectionPage />,
     allowedRoles: Object.values(UserRoles),
   },
 ];

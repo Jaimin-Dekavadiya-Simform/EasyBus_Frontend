@@ -26,7 +26,7 @@ export const fetchTripById = createAsyncThunk<
   { rejectValue: string }
 >('trip/fetchTripById', async (params, { rejectWithValue }) => {
   try {
-    const response = await axiosClient.get<ApiResponse<Trip>>(`/trips`, { params });
+    const response = await axiosClient.get<ApiResponse<Trip>>(`api/trip/details`, { params });
     return response.data;
   } catch (error) {
     const axiosError = error as AxiosError<{ message: string }>;

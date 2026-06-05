@@ -8,22 +8,22 @@ import { TripListCard } from '@/components/trips/TripListComponent';
 
 export const TripsListPage = () => {
   const dispatch = useAppDispatch();
-  const { tripListData, isInitialized, isLoading } = useAppSelector((state) => state.trip);
+  const { tripListData, isInitialized, isLoading, isError, message } = useAppSelector(
+    (state) => state.trip,
+  );
   const [searchParams] = useSearchParams();
 
-  const sourceId = searchParams.get('sourceId');
-  const destinationId = searchParams.get('destinationId');
-  const departureDate = searchParams.get('departureDate');
+  const sourceId = searchParams.get('sourceId') || '';
+  const destinationId = searchParams.get('destinationId') || '';
+  const departureDate = searchParams.get('departureDate') || '';
 
   const tripCount = tripListData?.trips?.length || 0;
   const sourceName = tripListData?.metadata?.sourceName || 'Unknown Origin';
   const destinationName = tripListData?.metadata?.destinationName || 'Unknown Destination';
 
   useEffect(() => {
-    if (sourceId && destinationId && departureDate) {
-      dispatch(fetchTrips({ sourceId, destinationId, departureDate }));
-    }
-  }, [dispatch, sourceId, destinationId, departureDate]);
+    dispatch(fetchTrips({ sourceId, destinationId, departureDate }));
+  }, [dispatch, sourceId, destinationId, departureDate, isInitialized]);
 
   if (isLoading) {
     return (
@@ -32,7 +32,9 @@ export const TripsListPage = () => {
       </Box>
     );
   }
-
+  if (isError) {
+    return <>{message}</>;
+  }
   if (isInitialized && (!tripListData?.trips || tripListData.trips.length === 0)) {
     return (
       <Container maxWidth="xl" sx={{ mt: 4, textAlign: 'center' }}>
@@ -87,7 +89,7 @@ export const TripsListPage = () => {
         }}
       >
         {tripListData?.trips.map((trip) => (
-          <TripListCard key={trip.id} trip={trip} />
+          <TripListCard key={trip.id} trip={trip} metadata={tripListData.metadata} />
         ))}
       </Box>
     </Container>

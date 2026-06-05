@@ -1,3 +1,5 @@
+import { Stop } from '../stops/stops.types';
+
 export interface TripState {
   tripListData: TripListResponse | null;
   selectedTrip: Trip | null;
@@ -6,13 +8,7 @@ export interface TripState {
   isError: boolean;
   message: string;
 }
-export enum TripStatus {
-  SCHEDULED = 'SCHEDULED',
-  BOARDING = 'BOARDING',
-  IN_PROGRESS = 'IN_PROGRESS',
-  COMPLETED = 'COMPLETED',
-  CANCELLED = 'CANCELLED',
-}
+
 export type TripListResponse = {
   trips: TripListItem[];
   metadata: {
@@ -66,12 +62,12 @@ export interface Trip {
   busId: string;
   driverName: string;
   driverLicense: string;
-  departureTime: Date;
-  arrivalTime: Date;
+  departureTime: string;
+  arrivalTime: string;
   baseFare: number;
   totalSeats: number;
   status: string;
-  createdAt: Date;
+  createdAt: string;
   fareMultipliers: FareMultipliers;
   organization: Organization;
   route: Route;
@@ -79,6 +75,8 @@ export interface Trip {
   bus: Bus;
   tripSegments: TripSegment[];
   metrics: Metrics;
+  sourceId: string;
+  destinationId: string;
 }
 
 export interface Bus {
@@ -95,19 +93,19 @@ export interface Layout {
   id: string;
   layoutName: string;
   config: Config;
-  createdAt: Date;
+  createdAt: string;
 }
 
 export interface Config {
   decks: {
-    lower: Deck;
-    upper?: Deck;
+    lower: Seat[];
+    upper?: Seat[];
   };
   dimensions: Dimensions;
   totalSeats: number;
 }
 
-export interface Deck {
+export interface Seat {
   id: string;
   col: number;
   row: number;
@@ -123,6 +121,7 @@ export enum SeatType {
   Door = 'DOOR',
   Driver = 'DRIVER',
   Seat = 'SEAT',
+  Sleeper = 'SLEEPER',
 }
 
 export interface Dimensions {
@@ -154,7 +153,7 @@ export interface Organization {
   tenantId: string;
   name: string;
   contactEmail: string;
-  createdAt: Date;
+  createdAt: string;
 }
 
 export interface Route {
@@ -171,6 +170,7 @@ export interface RouteStop {
   sequenceOrder: number;
   distanceFromOrigin_Km: number;
   travelTimeFromOrigin_Min: number;
+  stop: Stop;
 }
 
 export interface TripSegment {
@@ -187,4 +187,12 @@ export interface TripProps {
   base_fare: number;
   calculatedDistance: number;
   fareMultipliers: Partial<Record<SeatCategory, number>>;
+}
+
+export enum TripStatus {
+  SCHEDULED = 'SCHEDULED',
+  BOARDING = 'BOARDING',
+  IN_PROGRESS = 'IN_PROGRESS',
+  COMPLETED = 'COMPLETED',
+  CANCELLED = 'CANCELLED',
 }

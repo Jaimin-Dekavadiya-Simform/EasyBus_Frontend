@@ -2,8 +2,15 @@ import { Card, CardContent, Typography, Button, Stack, Box, Divider, Chip } from
 import DirectionsBusIcon from '@mui/icons-material/DirectionsBus';
 import { TripListItem } from '@/modules/trip/trip.types';
 import { calculatePrice } from '@/modules/trip/trip.utils';
+import { useNavigate } from 'react-router-dom';
 
-export const TripListCard = ({ trip }: { trip: TripListItem }) => {
+export const TripListCard = ({
+  trip,
+  metadata,
+}: {
+  trip: TripListItem;
+  metadata: { sourceId: string; destinationId: string };
+}) => {
   const {
     label,
     departureTime,
@@ -16,7 +23,7 @@ export const TripListCard = ({ trip }: { trip: TripListItem }) => {
     SrcTravelTimeFromOrigin_Min,
     DstTravelTimeFromOrigin_Min,
   } = trip;
-
+  const navigate = useNavigate();
   const sourceDepartureTime = new Date(departureTime);
   sourceDepartureTime.setMinutes(sourceDepartureTime.getMinutes() + SrcTravelTimeFromOrigin_Min);
 
@@ -31,7 +38,11 @@ export const TripListCard = ({ trip }: { trip: TripListItem }) => {
       minute: '2-digit',
     });
   };
-
+  const handleClick = () => {
+    navigate(
+      `/trips/seat-selection?tripId=${trip.id}&sourceId=${metadata.sourceId}&destinationId=${metadata.destinationId}`,
+    );
+  };
   const formatDuration = (minutes: number): string => {
     const hours = Math.floor(minutes / 60);
     const mins = minutes % 60;
@@ -148,6 +159,7 @@ export const TripListCard = ({ trip }: { trip: TripListItem }) => {
               color="primary"
               fullWidth
               disableElevation
+              onClick={handleClick}
               sx={{
                 mt: 1.5,
                 py: 1,
