@@ -5,7 +5,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 export default function App() {
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
-      <RouterProvider router={router} />;
+      <RouterProvider router={router} />
     </LocalizationProvider>
   );
 }

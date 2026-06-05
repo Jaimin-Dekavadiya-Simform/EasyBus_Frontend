@@ -4,7 +4,7 @@ import { PassengerDashboard } from '@/pages/passenger/PassengerDashboard';
 import { ConductorDashboard } from '@/pages/conductor/ConductorDashboard';
 import { OrgAdminDashboard } from '@/pages/org-admin/OrgAdminDashboard';
 import { SearchTripsPage } from '@/pages/passenger/SearchTrip';
-import { TripsListPage } from '@/pages/passenger/TipsList';
+import { TripsListPage } from '@/pages/passenger/TripsList';
 import { SeatSelectionPage } from '@/pages/passenger/SeatSelectionPage';
 
 export interface AppRoute {
