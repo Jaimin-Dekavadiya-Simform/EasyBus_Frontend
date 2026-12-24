@@ -15,55 +15,56 @@ import MeetingRoomIcon from '@mui/icons-material/MeetingRoom';
 import SteeringWheelIcon from '@mui/icons-material/TripOrigin';
 import ChairIcon from '@mui/icons-material/Chair';
 import HotelIcon from '@mui/icons-material/Hotel';
-import { RouteStop, Seat, Trip } from '@/modules/trip/trip.types';
+import { Seat, Trip } from '@/modules/trip/trip.types';
+import { calculateSeatFare, getLegDistanceKm } from '@/modules/trip/trip.utils';
 
 interface SeatSelectionGridProps {
   tripData: Trip;
-  onBookSeats?: (selectedSeats: Seat[]) => void;
+  selectedSeatIds: string[];
+  onToggleSeat: (seat: Seat) => void;
+  canBook: boolean;
+  onBookSeats: () => void;
 }
 
-export const SeatSelectionGrid: React.FC<SeatSelectionGridProps> = ({ tripData, onBookSeats }) => {
+export const SeatSelectionGrid: React.FC<SeatSelectionGridProps> = ({
+  tripData,
+  selectedSeatIds,
+  onToggleSeat,
+  canBook,
+  onBookSeats,
+}) => {
   const data = tripData;
   const layout = data.bus.layout.config;
   const bitmask = data.metrics.mergedJourneyBitmask;
   const decks = layout.decks;
 
   const [activeDeck, setActiveDeck] = useState<string>('lower');
-  const [selectedSeats, setSelectedSeats] = useState<Seat[]>([]);
 
-  const seatPrice = useMemo(() => {
-    const sourceStop = data.route.routeStops.find((rs: RouteStop) => rs.stopId === data.sourceId);
-    const destStop = data.route.routeStops.find(
-      (rs: RouteStop) => rs.stopId === data.destinationId,
-    );
+  const legDistanceKm = useMemo(
+    () => getLegDistanceKm(data, data.sourceId, data.destinationId),
+    [data],
+  );
+  const priceOf = (seat: Seat) =>
+    calculateSeatFare({
+      distanceKm: legDistanceKm,
+      baseFare: data.baseFare,
+      fareMultipliers: data.fareMultipliers,
+      seatType: seat.type,
+    });
 
-    if (!sourceStop || !destStop) return 0;
-
-    const distance = destStop.distanceFromOrigin_Km - sourceStop.distanceFromOrigin_Km;
-    return distance * data.baseFare;
-  }, [data]);
+  const allSeats = [...(decks.lower ?? []), ...(decks.upper ?? [])];
+  const selectedSeats = allSeats.filter((seat) => selectedSeatIds.includes(seat.id));
 
   const handleSeatClick = (seat: Seat, isAvailable: boolean) => {
     if (!isAvailable) return;
-    setSelectedSeats((prev) => {
-      const isAlreadySelected = prev.some((s) => s.id === seat.id);
-      if (isAlreadySelected) {
-        return prev.filter((s) => s.id !== seat.id);
-      } else {
-        return [...prev, seat];
-      }
-    });
+    onToggleSeat(seat);
   };
 
   const handleDeckChange = (_event: React.SyntheticEvent, newValue: string) => {
     setActiveDeck(newValue);
   };
 
-  const totalPrice = selectedSeats.reduce((sum, seat) => {
-    const multiplier =
-      seat.type === 'SLEEPER' ? data.fareMultipliers.SLEEPER : data.fareMultipliers.SEAT;
-    return sum + seatPrice * multiplier;
-  }, 0);
+  const totalPrice = selectedSeats.reduce((sum, seat) => sum + priceOf(seat), 0);
 
   return (
     <Card
@@ -102,12 +103,14 @@ export const SeatSelectionGrid: React.FC<SeatSelectionGridProps> = ({ tripData, 
             width: '100%',
             mb: 4,
             alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 1,
           }}
         >
           <Typography variant="h6" sx={{ fontWeight: 700 }}>
             Select Seats
           </Typography>
-          <Stack sx={{ flexDirection: 'row', gap: 2 }}>
+          <Stack sx={{ flexDirection: 'row', gap: 2, flexWrap: 'wrap' }}>
             <LegendItem color="background.paper" border="divider" label="Available" />
             <LegendItem
               color="primary.main"
@@ -132,6 +135,8 @@ export const SeatSelectionGrid: React.FC<SeatSelectionGridProps> = ({ tripData, 
             p: { xs: 2, sm: 3 },
             bgcolor: 'grey.50',
             width: 'fit-content',
+            maxWidth: '100%',
+            overflowX: 'auto',
             mb: 2,
           }}
         >
@@ -162,16 +167,13 @@ export const SeatSelectionGrid: React.FC<SeatSelectionGridProps> = ({ tripData, 
           >
             {decks[activeDeck as keyof typeof decks]?.map((item: Seat) => {
               const isAvailable = bitmask[item.bitIndex!] === '1';
-              const isSelected = selectedSeats.some((s) => s.id === item.id);
+              const isSelected = selectedSeatIds.includes(item.id);
 
               const colSpan = item.colSpan || 1;
               const rowSpan = item.rowSpan || 1;
               const isSleeper = item.type === 'SLEEPER';
 
-              const currentMultiplier = isSleeper
-                ? data.fareMultipliers.SLEEPER
-                : data.fareMultipliers.SEAT;
-              const currentSeatPrice = seatPrice * currentMultiplier;
+              const currentSeatPrice = priceOf(item);
 
               return (
                 <Box
@@ -278,7 +280,15 @@ export const SeatSelectionGrid: React.FC<SeatSelectionGridProps> = ({ tripData, 
           borderBottomRightRadius: 8,
         }}
       >
-        <Stack sx={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Stack
+          sx={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 1.5,
+          }}
+        >
           <Box>
             <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 600 }}>
               {selectedSeats.length === 0
@@ -293,13 +303,18 @@ export const SeatSelectionGrid: React.FC<SeatSelectionGridProps> = ({ tripData, 
             variant="contained"
             color="primary"
             size="large"
-            disabled={selectedSeats.length === 0}
-            onClick={() => onBookSeats && onBookSeats(selectedSeats)}
+            disabled={!canBook || selectedSeats.length === 0}
+            onClick={onBookSeats}
             sx={{ px: 4, py: 1.5, fontWeight: 800, borderRadius: 2 }}
           >
             Continue to Book
           </Button>
         </Stack>
+        {!canBook && (
+          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 1 }}>
+            Only passengers can book
+          </Typography>
+        )}
       </Box>
     </Card>
   );

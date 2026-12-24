@@ -12,7 +12,13 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { navigationItems, NavItem } from './navbar.config';
 import { useAppSelector } from '@/hooks/reduxHooks';
 
-export const Navbar = () => {
+interface NavbarProps {
+  isDesktop?: boolean;
+  mobileOpen?: boolean;
+  onMobileClose?: () => void;
+}
+
+export const Navbar = ({ isDesktop = true, mobileOpen = false, onMobileClose }: NavbarProps) => {
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAppSelector((state) => state.auth);
@@ -23,7 +29,10 @@ export const Navbar = () => {
 
   return (
     <Drawer
-      variant="permanent"
+      variant={isDesktop ? 'permanent' : 'temporary'}
+      open={isDesktop ? true : mobileOpen}
+      onClose={onMobileClose}
+      ModalProps={{ keepMounted: true }}
       sx={{
         width: 240,
         flexShrink: 0,
@@ -39,7 +48,13 @@ export const Navbar = () => {
 
           return (
             <ListItem key={item.path} disablePadding>
-              <ListItemButton selected={isSelected} onClick={() => navigate(item.path)}>
+              <ListItemButton
+                selected={isSelected}
+                onClick={() => {
+                  navigate(item.path);
+                  onMobileClose?.();
+                }}
+              >
                 <ListItemIcon>
                   <Icon />
                 </ListItemIcon>

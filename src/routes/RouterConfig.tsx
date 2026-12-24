@@ -6,6 +6,9 @@ import { OrgAdminDashboard } from '@/pages/org-admin/OrgAdminDashboard';
 import { SearchTripsPage } from '@/pages/passenger/SearchTrip';
 import { TripsListPage } from '@/pages/passenger/TripsList';
 import { SeatSelectionPage } from '@/pages/passenger/SeatSelectionPage';
+import { CheckoutPage } from '@/pages/passenger/CheckoutPage';
+import { BookingConfirmationPage } from '@/pages/passenger/BookingConfirmationPage';
+import { MyBookingsPage } from '@/pages/passenger/MyBookingsPage';
 
 export interface AppRoute {
   path: string;
@@ -48,5 +51,20 @@ export const protectedRouteConfig: AppRoute[] = [
     path: '/trips/seat-selection',
     element: <SeatSelectionPage />,
     allowedRoles: Object.values(UserRoles),
+  },
+  {
+    path: '/trips/checkout',
+    element: <CheckoutPage />,
+    allowedRoles: [UserRoles.PASSENGER],
+  },
+  {
+    path: '/bookings',
+    element: <MyBookingsPage />,
+    allowedRoles: [UserRoles.PASSENGER],
+  },
+  {
+    path: '/bookings/:id',
+    element: <BookingConfirmationPage />,
+    allowedRoles: [UserRoles.PASSENGER],
   },
 ];
