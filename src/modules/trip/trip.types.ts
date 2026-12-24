@@ -136,9 +136,9 @@ export interface Conductor {
 }
 
 export interface FareMultipliers {
-  SEAT: number;
   DEFAULT: number;
-  SLEEPER: number;
+  SEAT?: number;
+  SLEEPER?: number;
 }
 
 export interface Metrics {

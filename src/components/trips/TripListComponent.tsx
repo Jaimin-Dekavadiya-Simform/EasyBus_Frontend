@@ -1,7 +1,7 @@
 import { Card, CardContent, Typography, Button, Stack, Box, Divider, Chip } from '@mui/material';
 import DirectionsBusIcon from '@mui/icons-material/DirectionsBus';
 import { TripListItem } from '@/modules/trip/trip.types';
-import { calculatePrice } from '@/modules/trip/trip.utils';
+import { calculatePrice, resolveFareMultiplier } from '@/modules/trip/trip.utils';
 import { useNavigate } from 'react-router-dom';
 
 export const TripListCard = ({
@@ -145,7 +145,8 @@ export const TripListCard = ({
               {calculatePrice('SEAT', { fareMultipliers, baseFare, calculatedDistance })}
             </Typography>
 
-            {fareMultipliers.SLEEPER > fareMultipliers.SEAT && (
+            {resolveFareMultiplier(fareMultipliers, 'SLEEPER') >
+              resolveFareMultiplier(fareMultipliers, 'SEAT') && (
               <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5 }}>
                 Sleeper:{' '}
                 <Box component="span" sx={{ fontWeight: 600 }}>

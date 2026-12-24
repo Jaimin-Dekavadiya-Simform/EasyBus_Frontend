@@ -3,6 +3,7 @@ import { UserRoles } from '@/modules/auth/auth.types';
 import MagnifyingGlassIcon from '@mui/icons-material/Search';
 import CalenderIcon from '@mui/icons-material/CalendarToday';
 import SettingsIcon from '@mui/icons-material/Settings';
+import ConfirmationNumberIcon from '@mui/icons-material/ConfirmationNumber';
 export interface NavItem {
   title: string;
   path: string;
@@ -16,6 +17,12 @@ export const navigationItems: NavItem[] = [
     path: '/trips/search',
     icon: MagnifyingGlassIcon,
     allowedRoles: [UserRoles.ORG_ADMIN, UserRoles.OPERATOR, UserRoles.PASSENGER],
+  },
+  {
+    title: 'My Bookings',
+    path: '/bookings',
+    icon: ConfirmationNumberIcon,
+    allowedRoles: [UserRoles.PASSENGER],
   },
   {
     title: 'Assigned Trips',
